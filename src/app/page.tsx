@@ -13,7 +13,7 @@ export default function Home() {
             SGPA & CGPA Calculator
           </h1>
           <p className="mt-3 text-lg text-foreground/80 max-w-2xl mx-auto">
-            Calculate your academic performance and get AI-powered tips to improve your grades.
+            An intuitive tool to calculate your academic performance.
           </p>
         </header>
 
