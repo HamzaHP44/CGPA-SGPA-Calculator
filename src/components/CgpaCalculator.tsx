@@ -35,6 +35,7 @@ import {
 import { Separator } from './ui/separator';
 
 const courseSchema = z.object({
+  name: z.string().optional(),
   credits: z.coerce
     .number({ invalid_type_error: 'Required' })
     .min(0.5, 'Min 0.5')
@@ -63,7 +64,7 @@ export function CgpaCalculator() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       semesters: Array.from({ length: 1 }, () => ({
-        courses: [{ credits: 0, grade: 0 }],
+        courses: [{ name: '', credits: 0, grade: 0 }],
       })),
     },
   });
@@ -81,7 +82,7 @@ export function CgpaCalculator() {
   const handleNumSemestersChange = (value: string) => {
     const num = parseInt(value, 10);
     const newFields = Array.from({ length: num }, () => ({
-      courses: [{ credits: 0, grade: 0 }],
+      courses: [{ name: '', credits: 0, grade: 0 }],
     }));
     replace(newFields);
     form.clearErrors();
@@ -186,7 +187,20 @@ function SemesterForm({ semesterIndex, form }: { semesterIndex: number, form: an
       <AccordionContent className="p-4 bg-background rounded-b-md">
         <div className="space-y-4">
           {fields.map((courseField, courseIndex) => (
-            <div key={courseField.id} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-start">
+            <div key={courseField.id} className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_auto] gap-4 items-start p-4 bg-muted/30 rounded-lg">
+               <FormField
+                  control={form.control}
+                  name={`semesters.${semesterIndex}.courses.${courseIndex}.name`}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Course Name (Optional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Data Structures" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                <FormField
                 control={form.control}
                 name={`semesters.${semesterIndex}.courses.${courseIndex}.credits`}
@@ -231,7 +245,7 @@ function SemesterForm({ semesterIndex, form }: { semesterIndex: number, form: an
           type="button"
           variant="outline"
           className="mt-4"
-          onClick={() => append({ credits: 0, grade: 0 })}
+          onClick={() => append({ name: '', credits: 0, grade: 0 })}
         >
           <PlusCircle className="mr-2 h-4 w-4" /> Add Course
         </Button>
