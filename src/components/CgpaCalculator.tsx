@@ -43,7 +43,7 @@ const courseSchema = z.object({
   grade: z.coerce
     .number({ invalid_type_error: 'Required' })
     .min(0, 'Min 0')
-    .max(10, 'Max 10'),
+    .max(4, 'Max 4'),
 });
 
 const semesterSchema = z.object({
@@ -219,9 +219,9 @@ function SemesterForm({ semesterIndex, form }: { semesterIndex: number, form: an
                 name={`semesters.${semesterIndex}.courses.${courseIndex}.grade`}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Grade (out of 10)</FormLabel>
+                    <FormLabel>Grade (out of 4)</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.1" placeholder="e.g., 8.5" {...field} onChange={(e) => field.onChange(e.target.value === '' ? '' : parseFloat(e.target.value))} />
+                      <Input type="number" step="0.1" placeholder="e.g., 3.5" {...field} onChange={(e) => field.onChange(e.target.value === '' ? '' : parseFloat(e.target.value))} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

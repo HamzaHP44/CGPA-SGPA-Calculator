@@ -27,7 +27,7 @@ export function GpaResult({ sgpa, cgpa, sgpas }: GpaResultProps) {
     const hasCgpa = cgpa !== null && cgpa !== undefined;
     
     if (hasSgpa || hasCgpa) {
-      if ((finalSgpaForAI !== null && finalSgpaForAI < 2.5) || (finalCgpaForAI !== null && finalCgpaForAI < 2.5)) {
+      if ((finalSgpaForAI !== null && finalSgpaForAI < 2.0) || (finalCgpaForAI !== null && finalCgpaForAI < 2.0)) {
         const timer = setTimeout(() => setShowAiSuggestions(true), 1000);
         return () => clearTimeout(timer);
       }

@@ -40,11 +40,11 @@ const prompt = ai.definePrompt({
   name: 'suggestAcademicResourcesPrompt',
   input: {schema: SuggestAcademicResourcesInputSchema},
   output: {schema: SuggestAcademicResourcesOutputSchema},
-  prompt: `You are an academic advisor at a university.
+  prompt: `You are an academic advisor at a university. The university uses a 4-point grading scale.
 
 You will analyze the student's SGPA and CGPA to provide recommendations for resources that might improve their grades. 
 
-If either the SGPA or CGPA is below 2.5, suggest on-campus resources such as tutoring services, writing centers, or study groups.
+If either the SGPA or CGPA is below 2.0, suggest on-campus resources such as tutoring services, writing centers, or study groups.
 
 SGPA: {{{sgpa}}}
 CGPA: {{{cgpa}}}`,
