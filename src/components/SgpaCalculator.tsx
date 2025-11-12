@@ -141,8 +141,8 @@ export function SgpaCalculator() {
                 </div>
               ))}
             </div>
-            {form.formState.errors.courses && !form.formState.errors.courses[0] && (
-               <FormMessage>{form.formState.errors.courses.root?.message}</FormMessage>
+            {form.formState.errors.courses?.root?.message && (
+               <FormMessage>{form.formState.errors.courses.root.message}</FormMessage>
             )}
             <Button
               type="button"

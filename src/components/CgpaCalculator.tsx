@@ -71,7 +71,6 @@ export function CgpaCalculator() {
 
   const {
     fields: semesterFields,
-    replace,
     append,
     remove,
   } = useFieldArray({
@@ -81,11 +80,20 @@ export function CgpaCalculator() {
 
   const handleNumSemestersChange = (value: string) => {
     const num = parseInt(value, 10);
-    const newFields = Array.from({ length: num }, () => ({
-      courses: [{ name: '', credits: 0, grade: 0 }],
-    }));
-    replace(newFields);
-    form.clearErrors();
+    const currentNum = semesterFields.length;
+
+    if (num > currentNum) {
+      const diff = num - currentNum;
+      for (let i = 0; i < diff; i++) {
+        append({ courses: [{ name: '', credits: 0, grade: 0 }] });
+      }
+    } else if (num < currentNum) {
+      const diff = currentNum - num;
+      const indicesToRemove = Array.from({ length: diff }, (_, i) => currentNum - 1 - i);
+      remove(indicesToRemove);
+    }
+    
+    form.clearErrors('semesters');
     setCgpa(null);
     setSgpas([]);
   };
@@ -122,6 +130,13 @@ export function CgpaCalculator() {
       setCgpa(0);
     }
   };
+  
+  const handleFormChange = () => {
+    if (cgpa !== null) {
+        setCgpa(null);
+        setSgpas([]);
+    }
+  }
 
   return (
     <>
@@ -129,7 +144,7 @@ export function CgpaCalculator() {
         <CardTitle className="text-2xl">CGPA Calculator</CardTitle>
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form onSubmit={form.handleSubmit(onSubmit)} onChange={handleFormChange}>
           <CardContent className="space-y-6">
             <div className="flex items-center gap-4">
               <Label htmlFor="num-semesters" className="text-md">Number of Semesters</Label>
@@ -249,6 +264,11 @@ function SemesterForm({ semesterIndex, form }: { semesterIndex: number, form: an
         >
           <PlusCircle className="mr-2 h-4 w-4" /> Add Course
         </Button>
+        {form.formState.errors.semesters?.[semesterIndex]?.courses?.root?.message && (
+          <FormMessage className="mt-2">
+            {form.formState.errors.semesters?.[semesterIndex]?.courses?.root?.message}
+          </FormMessage>
+        )}
       </AccordionContent>
     </AccordionItem>
   );
